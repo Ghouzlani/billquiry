@@ -105,15 +105,76 @@
       from.hidden = true; gsap.set(pieces(from), { clearProps: 'opacity,transform' });
       to.hidden = false;
       gsap.fromTo(pieces(to), { opacity: 0, y: 18, scale: 0.97 }, { opacity: 1, y: 0, scale: 1, duration: 0.8, ease: 'expo.out', stagger: 0.04, clearProps: 'transform' });
+      playLife(i);
     } });
     if (user) restartBuilder();
   }
+  /* each preview screen plays its own little story */
+  var life = null;
+  function playLife(i) {
+    if (!motion) return;
+    if (life) { life.kill(); life = null; }
+    var sc = scenes[i], tl = gsap.timeline({ repeat: -1, repeatDelay: 0.4 });
+    if (i === 0) {
+      var cur0 = $('.s-cursor', sc), btn = $('.s-btns .pill', sc), toast = $('.s-toast', sc), feats = $$('.s-feat', sc), img = $('.s-img', sc);
+      var pos = function () { var v = sc.getBoundingClientRect(), b = btn.getBoundingClientRect(); return { x: b.left - v.left + b.width * 0.6, y: b.top - v.top + b.height * 0.55 }; };
+      tl.set(toast, { opacity: 0, y: 14, scale: 0.96 })
+        .set(cur0, { left: '72%', top: '84%', opacity: 0, scale: 1 })
+        .to(cur0, { opacity: 1, duration: 0.3 })
+        .to(cur0, { left: function () { return pos().x + 'px'; }, top: function () { return pos().y + 'px'; }, duration: 1.1, ease: 'power3.inOut' })
+        .to(btn, { scale: 0.93, duration: 0.12 })
+        .to(btn, { scale: 1, duration: 0.4, ease: 'back.out(3)' })
+        .to(toast, { opacity: 1, y: 0, scale: 1, duration: 0.6, ease: 'expo.out' }, '-=0.3')
+        .to(img, { backgroundPosition: '20% 0%', duration: 1.6, ease: 'sine.inOut' }, '<')
+        .to(feats, { y: -6, duration: 0.5, ease: 'power2.out', stagger: 0.12 }, '-=1')
+        .to(feats, { y: 0, duration: 0.6, ease: 'power2.inOut', stagger: 0.12 })
+        .to(cur0, { left: '86%', top: '30%', opacity: 0, duration: 0.9, ease: 'power2.in' }, '-=0.6')
+        .to({}, { duration: 1.2 });
+      tl.eventCallback('onRepeat', function () { tl.invalidate(); });
+    } else if (i === 1) {
+      var track = $('.s-track span', sc), now = $('.s-lesson.now, .s-lesson.just-done', sc), opts = $$('.s-opt', sc), ring = $$('.s-ring circle', sc)[1], label = $('.s-ring', sc).lastChild;
+      var r = { v: 50 };
+      tl.call(function () { now.classList.remove('done', 'just-done'); now.classList.add('now'); opts[1].classList.remove('ok'); label.nodeValue = '50% complete'; })
+        .set(track, { width: '8%' }).set(ring, { attr: { 'stroke-dashoffset': 47.1 } })
+        .to(track, { width: '100%', duration: 3.2, ease: 'none' })
+        .to(opts[0], { backgroundColor: 'rgba(20,22,19,.05)', duration: 0.25, yoyo: true, repeat: 1 }, 0.9)
+        .call(function () { opts[1].classList.add('ok'); }, null, 1.6)
+        .call(function () { now.classList.remove('now'); now.classList.add('done', 'just-done'); }, null, 3.2)
+        .to(ring, { attr: { 'stroke-dashoffset': 23.5 }, duration: 0.9, ease: 'power2.out' }, 3.2)
+        .to(r, { v: 75, duration: 0.9, ease: 'power2.out', onUpdate: function () { label.nodeValue = Math.round(r.v) + '% complete'; } }, 3.2)
+        .to({}, { duration: 1.4 });
+      now.classList.add('just-done');
+    } else if (i === 2) {
+      var tiles = $$('.s-gallery i', sc), tags = $$('.s-tags span', sc);
+      tl.to(tiles, { y: -8, duration: 0.9, ease: 'sine.inOut', stagger: { each: 0.12, yoyo: true, repeat: 1 } })
+        .to(tiles, { scale: 1.03, duration: 0.5, ease: 'power2.out', stagger: { each: 0.1, from: 'random', yoyo: true, repeat: 1 } }, 0.4);
+      tags.forEach(function (t, k) {
+        tl.call(function () { tags.forEach(function (x, j) { x.style.background = j === k ? '#141613' : 'transparent'; x.style.color = j === k ? '#fff' : '#141613'; x.style.borderColor = j === k ? '#141613' : 'rgba(20,22,19,.16)'; }); }, null, k * 0.7);
+      });
+      tl.to({}, { duration: 0.6 });
+    } else if (i === 3) {
+      var paths = $$('.s-chart path', sc), kpis = $$('.s-kpi b', sc), btn3 = $('.s-app-head .pill', sc);
+      var vals = kpis.map(function (b) { return b.dataset.v || (b.dataset.v = b.textContent); });
+      tl.set(paths[0], { opacity: 0 })
+        .fromTo(paths[1], { drawSVG: '0%' }, { drawSVG: '100%', duration: 1.6, ease: 'power2.inOut' })
+        .to(paths[0], { opacity: 1, duration: 0.8 }, 0.8);
+      kpis.forEach(function (b, k) {
+        var target = parseFloat(vals[k].replace(/,/g, '')), dec = /\./.test(vals[k]), o = { v: 0 };
+        tl.fromTo(o, { v: 0 }, { v: target, duration: 1.4, ease: 'power3.out', onUpdate: function () { b.textContent = dec ? o.v.toFixed(1) : Math.round(o.v).toLocaleString('en-US'); } }, 0.1 + k * 0.12);
+      });
+      tl.to(btn3, { scale: 1.06, duration: 0.3, yoyo: true, repeat: 1, ease: 'power2.inOut' }, 2)
+        .to({}, { duration: 2.2 });
+      if (!window.DrawSVGPlugin) tl.set(paths[1], { clearProps: 'all' }, 0);
+    }
+    life = tl;
+  }
+
   function restartBuilder() {
     if (!motion) return;
     if (bTimer) bTimer.kill();
     $$('.builder__tabs i').forEach(function (b) { gsap.set(b, { scaleX: 0 }); });
     var bar = $('i', tabs[cur]);
-    bTimer = gsap.to(bar, { scaleX: 1, duration: 6, ease: 'none', paused: bPaused || !bVisible, onComplete: function () { gsap.set(bar, { scaleX: 0 }); showScene((cur + 1) % scenes.length); restartBuilder(); } });
+    bTimer = gsap.to(bar, { scaleX: 1, duration: 5.5, ease: 'none', paused: bPaused || !bVisible, onComplete: function () { gsap.set(bar, { scaleX: 0 }); showScene((cur + 1) % scenes.length); restartBuilder(); } });
   }
   function builderPause(p) { bPaused = p; if (bTimer) (bPaused || !bVisible) ? bTimer.pause() : bTimer.play(); }
   tabs.forEach(function (t, k) {
@@ -125,9 +186,8 @@
     });
   });
   var builder = $('#builder');
-  builder.addEventListener('mouseenter', function () { builderPause(true); });
-  builder.addEventListener('mouseleave', function () { builderPause(false); });
-  builder.addEventListener('focusin', function () { builderPause(true); });
+  // keep moving on its own; only hold still while a keyboard user is focused inside
+  builder.addEventListener('focusin', function (e) { if (e.target.matches(':focus-visible')) builderPause(true); });
   builder.addEventListener('focusout', function () { builderPause(false); });
 
   /* ================= service demos ================= */
@@ -265,12 +325,12 @@
     var intro = $$('[data-intro]');
     tl.to(intro, { opacity: 1, duration: 1.2, stagger: 0.1 }, 0.5)
       .from(intro, { y: 28, duration: 1.3, stagger: 0.1 }, 0.5)
-      .add(function () { restartBuilder(); }, 1.2);
+      .add(function () { restartBuilder(); playLife(0); }, 1.2);
 
     /* builder tilts flat as you scroll */
     gsap.fromTo('#builder-frame', { rotateX: 16, scale: 0.94 }, { rotateX: 0, scale: 1, ease: 'none', scrollTrigger: { trigger: '#builder', start: 'top 95%', end: 'top 25%', scrub: 0.6 } });
     gsap.to('.hero__glow', { yPercent: 30, opacity: 0.4, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
-    whileVisible($('#builder'), function () { bVisible = true; builderPause(bPaused); }, function () { bVisible = false; builderPause(bPaused); });
+    whileVisible($('#builder'), function () { bVisible = true; builderPause(bPaused); if (life) life.play(); }, function () { bVisible = false; builderPause(bPaused); if (life) life.pause(); });
 
     /* reveals */
     ScrollTrigger.batch('[data-reveal]', { start: 'top 90%', once: true, onEnter: function (b) { gsap.to(b, { opacity: 1, y: 0, duration: 1.2, ease: 'expo.out', stagger: 0.08, overwrite: true }); } });
