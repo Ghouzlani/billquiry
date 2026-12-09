@@ -1,495 +1,286 @@
-<!doctype html>
-<html lang="en" data-type="software" data-radius="soft" data-ground="sage" data-buttons="pill" data-motion>
+<!DOCTYPE html>
+<html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>BillQuiry: websites and software for growing businesses</title>
-<meta name="description" content="BillQuiry LLC designs and builds websites, web apps and learning platforms, and sets up the domain, hosting and email for you.">
-<meta property="og:type" content="website">
-<meta property="og:title" content="BillQuiry: websites and software for growing businesses">
-<meta property="og:description" content="Websites, web apps and learning platforms, with the domain, hosting and email set up for you.">
-<meta property="og:image" content="share.jpg">
-<meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="favicon.png" type="image/png">
-<meta name="theme-color" content="#ecebe6">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>BillQuiry LLC · The company behind Study BFA, The Teacher and BillQuiry Studio</title>
+<meta name="description" content="BillQuiry LLC is the parent company of Study BFA, The Teacher and BillQuiry Studio. We build education and digital products from Casablanca.">
 <link rel="canonical" href="https://billquiry.com/">
-<meta name="site-kind" content="software">
-<meta name="page-type" content="software">
+<meta name="theme-color" content="#F4F1EA">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BillQuiry">
+<meta property="og:title" content="BillQuiry LLC · Companies that help people learn and grow">
+<meta property="og:description" content="The parent company of Study BFA, The Teacher and BillQuiry Studio.">
+<meta property="og:url" content="https://billquiry.com/">
+<meta property="og:image" content="https://billquiry.com/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400..700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/system.css">
-<link rel="stylesheet" href="assets/ui/cards.css">
-<link rel="stylesheet" href="assets/motion/motion.css">
-<link rel="stylesheet" href="assets/backgrounds/backgrounds.css">
-<link rel="stylesheet" href="assets/layout/layout.css">
-<link rel="stylesheet" href="assets/icons/icon.css">
-<style>
-:root {
-  --p-bg: #ecebe6; --p-surface: #e2e1da; --p-ink: #26302a; --p-muted: #5b615b;
-  --p-accent: #2f5a43; --p-accent-ink: #ecebe6; --p-action: #2f5a43; --p-action-ink: #ecebe6;
-  --p-inv-bg: #26302a; --p-inv-surface: #323b35; --p-inv-ink: #ecebe6; --p-inv-muted: #a6aaa4;
-  --p-inv-accent: #ecebe6; --p-inv-accent-ink: #26302a; --p-inv-action: #ecebe6; --p-inv-action-ink: #26302a;
-  --font-display: "Familjen Grotesk", system-ui, sans-serif;
-  --font-text: "Familjen Grotesk", system-ui, sans-serif;
-  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
-  --display-weight: 400;
-  --display-tracking: -0.03em;
-  --display-tracking-xl: -0.04em;
-}
-</style>
-<link rel="stylesheet" href="assets/ui/base.css">
-<link rel="stylesheet" href="assets/ui/window/fragment.css">
-<link rel="stylesheet" href="assets/ui/checklist/fragment.css">
-<link rel="stylesheet" href="assets/ui/doc/fragment.css">
-<link rel="stylesheet" href="assets/ui/notify/fragment.css">
-<link rel="stylesheet" href="assets/ui/toggles/fragment.css">
-<link rel="stylesheet" href="assets/ui/calendar/fragment.css">
-<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
-<script src="assets/backgrounds/backgrounds.js"></script>
-<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
-<link rel="modulepreload" href="assets/moments/moments.js">
-<link rel="modulepreload" href="assets/moments/lib.js">
-<link rel="modulepreload" href="assets/moments/line-carries-colour/moment.js">
-<link rel="modulepreload" href="assets/moments/word-highlight/moment.js">
-<style>
-  /* the monogram: the client's own mark, a little taller than the kit's 24px so its serifs read */
-  .nav__logo img { height: 28px; }
-  .footer .nav__logo img { height: 34px; }
-  /* the collage hero's small card: 300 wide, 32 in from the frame's lower left, over the window */
-  .hero__art > .ly-piece--note { left: var(--s-6); bottom: var(--s-6); width: 300px; z-index: 1; }
-  /* the hero's window and card on a warm white, so their grey text holds its contrast over the sage ground */
-  .hero__art .ui { --u-bg: #fbfaf6; }
-  #services .panel { --p-h: 340px; }
-  #start .panel { height: 340px; }
-  @media (min-width: 1024px) { #process .frame { min-height: 600px; } }
-  /* the three service cards stack two-up from 1024 and one a row below: two screens there */
-  @media (max-width: 1279px) { #services { --h: 2; --hm: 2; } }
-  @media (min-width: 640px) and (max-width: 1279px) { #services .panel { --p-h: 420px; } }
-  /* the closing name: the display face's capitals rise above a .86 line, so give the line its full height */
-  .close__word { font-size: clamp(64px, 12.5vw, 184px); line-height: 1; }
-  /* app-frame (sections-library.md, app-frame: the recipe's page CSS) */
-  .app.ui { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); margin-top: var(--s-7); background: var(--u-bg); border: 1px solid var(--u-border); border-radius: var(--u-r); box-shadow: var(--u-shadow); }
-  .app > .app__pane { position: relative; min-width: 0; min-height: 0; overflow: hidden; }
-  .app > .app__pane + .app__pane { border-left: 1px solid var(--u-line); }
-  .app > .app__pane > .ui-panel { width: 100%; border: 0; border-radius: 0; box-shadow: none; }
-  .app > .app__pane > .ui-doc { padding: var(--s-6) var(--s-7); }
-  .app > .app__pane::after { content: ""; position: absolute; inset: auto 0 0 0; height: 64px; background: linear-gradient(transparent, var(--u-bg)); pointer-events: none; }
-  @media (min-width: 1024px) and (max-width: 1279px) { .app.ui { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); } }
-  @media (max-width: 1023px) {
-    .app.ui { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
-    .app > .app__pane--list { max-height: 252px; }
-    .app > .app__pane--list::after { display: none; }
-    .app .ui-win__side { display: none; }
-    .app .ui-win__body { grid-template-columns: minmax(0, 1fr); }
-    .app > .app__pane + .app__pane { border-left: 0; border-top: 1px solid var(--u-line); }
-  }
-  @media (max-width: 639px) {
-    .app.ui { grid-template-rows: minmax(0, 1fr); }
-    .app > .app__pane--list { display: none; }
-    .app > .app__pane + .app__pane { border-top: 0; }
-    #services .panel { --p-h: 300px; }
-    #start .panel { height: 260px; }
-  }
-</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@500&family=Instrument+Serif:ital@0;1&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+<script>
+(function(){var d=document.documentElement;if(!matchMedia('(prefers-reduced-motion: reduce)').matches){d.classList.add('anim');setTimeout(function(){if(!window.__bq)d.classList.remove('anim')},3000)}})();
+</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"BillQuiry LLC","url":"https://billquiry.com/","logo":"https://billquiry.com/favicon.png","email":"admin@billquiry.com","subOrganization":[{"@type":"Organization","name":"Study BFA","url":"https://studybfa.org"},{"@type":"Organization","name":"The Teacher","url":"https://theteacher.ma"}]}</script>
 </head>
 <body>
-<!-- type: software (BillQuiry LLC builds websites, web apps and learning platforms; its real material is interface work)
-     deal: hero collage, nav nav-mega, close close-word, footer footer-columns, rhythm dark-band, buttons pill,
-           mark: the client's own BQ monogram, palette: the client's own colours (start.mjs brand: the logo's green #26302a
-           as ink on a warm bone ground), type familjen (funnel dealt first: its rounded display shapes fight the
-           monogram's classical serifs), ground sage, effect grain-gradient in the hero frame
-     moments: line-carries-colour on #scope (the dark band arrives as a line climbs it), word-highlight on #promise
-              (the one statement: how a project is priced) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-arrow" viewBox="0 0 16 16"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-out" viewBox="0 0 16 16"><path d="M4.5 11.5l7-7M5.5 4.5h6v6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+<a class="skip" href="#main">Skip to content</a>
 
-<header class="nav">
-  <div class="wrap nav__bar">
-    <a class="skip-link" href="#top">Skip to content</a>
-    <a class="nav__logo" href="#top"><img src="assets/brand/bq-mark-64.png" alt="" width="79" height="64">BillQuiry</a>
-    <nav class="nav__links" aria-label="Main">
-      <div class="nav__item">
-        <a class="nav__link" href="#services">Services <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-        <div class="nav__menu">
-          <div class="wrap grid">
-            <div class="menu-col span-3">
-              <p class="t-label">What we build</p>
-              <a href="#services">Websites<span>For firms and professionals</span></a>
-              <a href="#services">Web apps and SaaS<span>Custom software for your work</span></a>
-              <a href="#services">Learning platforms<span>Courses and online resources</span></a>
-            </div>
-            <div class="menu-col span-3">
-              <p class="t-label">Set up for you</p>
-              <a href="#start">Domain and DNS<span>Registered and connected</span></a>
-              <a href="#start">Hosting and email<span>Live with your own address</span></a>
-              <a href="#questions">Support plans<span>Updates and renewals</span></a>
-            </div>
-            <a class="menu-card span-3 start-10" href="#scope">
-              <div class="panel">
-                <div class="stage stage--fade-br"><div class="at-corner" style="--ax: 24px; --ay: 24px">
-                  <div class="ui ui-panel ui-checks" data-ui="checklist">
-                    <div class="ui-checks__head"><div class="ui-title">Your scope</div><span class="ui-spacer"></span><div class="ui-meta" data-checks-count>3 of 3</div></div>
-                    <div class="ui-checks__bar"><i data-checks-bar style="--k:1"></i></div>
-                    <ul class="ui-checks__list">
-                      <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Pages and features listed</span></li>
-                      <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Price agreed</span></li>
-                      <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Timeline set</span></li>
-                    </ul>
-                  </div>
-                </div></div>
-              </div>
-              <span class="t-card">How we quote</span>
-              <span class="t-small muted">One price, agreed before work</span>
-            </a>
-          </div>
-        </div>
-      </div>
-      <div class="nav__item"><a class="nav__link" href="#process">Process</a></div>
-      <div class="nav__item"><a class="nav__link" href="#scope">Scope</a></div>
-      <div class="nav__item"><a class="nav__link" href="#questions">Questions</a></div>
+<header class="header" id="header">
+  <div class="wrap header__in">
+    <a class="brand" href="#top" aria-label="BillQuiry, back to top"><img src="assets/brand/bq-mark-128.png" alt="" width="34" height="27">BillQuiry</a>
+    <nav class="nav" aria-label="Main">
+      <a href="#companies">Companies</a>
+      <a href="#approach">Approach</a>
+      <a href="#studio">Studio</a>
+      <a href="#founder">Founder</a>
     </nav>
-    <div class="nav__actions">
-      <a class="btn btn--primary" href="#start">Start a project</a>
+    <div class="header__cta">
+      <a class="btn btn--primary btn--sm" href="#contact">Contact us <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu">Menu <i aria-hidden="true"></i></button>
     </div>
-    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
-      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-    </button>
   </div>
 </header>
 
-<main id="top">
-  <!-- HERO: collage. The project's deliverables in one window on the hero's grain-gradient ground, the launch
-       checklist as the small card whose steps tick through and hold. -->
-  <section class="hero hero--collage" data-enter aria-labelledby="hero-h">
-    <div class="wrap"><div class="hero-text grid hero__grid">
-      <div class="hero__text span-5">
-        <h1 id="hero-h">Websites and software for growing businesses</h1>
-        <p class="hero__lead">BillQuiry designs and builds your website, web app or learning platform, then sets up the domain, hosting and email. You get one price before work starts.</p>
-        <div class="btn-row"><a class="btn btn--primary" href="#start">Start a project<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a><a class="btn btn--secondary" href="#services">See our services</a></div>
-        <p class="hero__proof">From first call to launch in 4 steps, with a fixed quote.</p>
+<div class="mobile-menu" id="mobile-menu" aria-label="Menu">
+  <ol>
+    <li><a href="#companies">Companies <span>01</span></a></li>
+    <li><a href="#approach">Approach <span>02</span></a></li>
+    <li><a href="#studio">Studio <span>03</span></a></li>
+    <li><a href="#founder">Founder <span>04</span></a></li>
+    <li><a href="#contact">Contact <span>05</span></a></li>
+  </ol>
+  <div class="mobile-menu__foot"><span>BillQuiry LLC<br>Casablanca &amp; online</span><a href="mailto:admin@billquiry.com">admin@billquiry.com</a></div>
+</div>
+
+<main id="main">
+  <!-- HERO -->
+  <section class="hero" id="top">
+    <div class="wrap hero__grid">
+      <div class="hero__copy">
+        <p class="eyebrow" data-intro><span class="dot"></span>BillQuiry LLC · Casablanca &amp; online</p>
+        <h1 class="display hero__title" id="hero-title">Building companies that help people <em>learn</em> and grow.</h1>
+        <p class="lead hero__lead" data-intro>BillQuiry is the parent company of Study BFA, The Teacher and BillQuiry Studio. We build education and digital products with care, from Casablanca.</p>
+        <div class="hero__actions" data-intro>
+          <a class="btn btn--primary" href="#companies">Explore our companies <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <a class="btn btn--ghost" href="#contact">Work with us</a>
+        </div>
+        <div class="hero__index" role="tablist" aria-label="Our companies" data-intro>
+          <button type="button" role="tab" class="is-on" aria-selected="true" data-show="0"><span class="num">01</span><span class="name">Study BFA</span><span class="kind">Revision platform</span></button>
+          <button type="button" role="tab" aria-selected="false" data-show="1"><span class="num">02</span><span class="name">The Teacher</span><span class="kind">English tutoring</span></button>
+          <button type="button" role="tab" aria-selected="false" data-show="2"><span class="num">03</span><span class="name">BillQuiry Studio</span><span class="kind">Websites &amp; software</span></button>
+        </div>
       </div>
-      <div class="hero__art span-6 start-7" data-fx="grain-gradient" data-fx-seed="11" role="img" aria-label="A BillQuiry project window listing a new website's pages, domain, hosting and email with their status, and a launch checklist ticking through">
-        <div class="ly-piece ly-piece--main" aria-hidden="true">
-          <div class="ui ui-panel ui-win" data-ui="window" data-open="To do" data-work="In progress" data-done="Done">
-            <div class="ui-win__bar">
-              <span class="ui-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-              <span class="ui-win__crumb">Projects <i>/</i> <b>New website</b></span>
-              <span class="ui-spacer"></span>
-              <span class="ui-win__search" aria-hidden="true"><svg class="ui-icon" viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3 3"/></svg><span class="ui-win__ph">Search</span><span class="ui-kbd">/</span></span>
-            </div>
-            <div class="ui-win__body">
-              <nav class="ui-win__side" aria-hidden="true">
-                <span class="ui-win__nav is-on"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M2.5 3.5h11v9h-11z"/><path d="M2.5 6h11"/></svg>Pages<em>5</em></span>
-                <span class="ui-win__nav"><svg class="ui-icon" viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.5"/><path d="M2.5 8h11M8 2.5c1.6 1.6 2.3 3.4 2.3 5.5S9.6 11.9 8 13.5C6.4 11.9 5.7 10.1 5.7 8S6.4 4.1 8 2.5"/></svg>Domain<em>1</em></span>
-                <span class="ui-win__nav"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M2.5 4.5h11v7h-11z"/><path d="m2.5 4.5 5.5 4 5.5-4"/></svg>Email<em>2</em></span>
-                <span class="ui-win__nav"><svg class="ui-icon" viewBox="0 0 16 16"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg>Launched</span>
-                <span class="ui-win__label">Plan</span>
-                <span class="ui-win__nav"><span class="ui-win__hash">#</span>Scope</span>
-                <span class="ui-win__nav"><span class="ui-win__hash">#</span>Support</span>
-              </nav>
-              <div class="ui-win__main">
-                <div class="ui-win__cols" aria-hidden="true"><span>Owner</span><span>Item</span><span>Status</span></div>
-                <ul class="ui-win__rows">
-                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="1">BQ</span><span class="ui-win__who">Home page</span><span class="ui-win__sub">Design, two rounds</span><span class="ui-win__st is-done" data-st>Done</span></li>
-                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="1">BQ</span><span class="ui-win__who">Services page</span><span class="ui-win__sub">Copy and layout</span><span class="ui-win__st is-done" data-st>Done</span></li>
-                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="3">YOU</span><span class="ui-win__who">Contact form</span><span class="ui-win__sub">Send a test message</span><span class="ui-win__st is-you" data-st>Needs you</span></li>
-                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="1">BQ</span><span class="ui-win__who">Domain and DNS</span><span class="ui-win__sub">Connected to hosting</span><span class="ui-win__st" data-st>In progress</span></li>
-                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="1">BQ</span><span class="ui-win__who">Business email</span><span class="ui-win__sub">Two mailboxes</span><span class="ui-win__st" data-st>To do</span></li>
-                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="1">BQ</span><span class="ui-win__who">Launch</span><span class="ui-win__sub">Site goes live</span><span class="ui-win__st" data-st>To do</span></li>
-                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="1">BQ</span><span class="ui-win__who">About page</span><span class="ui-win__sub">Team and history</span><span class="ui-win__st is-done" data-st>Done</span></li>
-                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="4">BQ</span><span class="ui-win__who">Support plan</span><span class="ui-win__sub">Updates and renewals</span><span class="ui-win__st" data-st>To do</span></li>
-                </ul>
+
+      <div class="deck" id="deck" data-intro>
+        <div class="deck__stage">
+          <figure class="deck-card" data-card="0" aria-label="The Study BFA homepage">
+            <div class="chrome" aria-hidden="true"><i></i><i></i><i></i><span>studybfa.org</span></div>
+            <img src="assets/img/studybfa-desk.jpg" alt="Study BFA homepage: “Le savoir se cultive ensemble”, a revision space for Banking, Finance and Insurance students" width="1600" height="1000" fetchpriority="high">
+          </figure>
+          <figure class="deck-card" data-card="1" aria-label="The Teacher homepage">
+            <div class="chrome" aria-hidden="true"><i></i><i></i><i></i><span>theteacher.ma</span></div>
+            <img src="assets/img/teacher-desk.jpg" alt="The Teacher homepage: “L’anglais, à son rythme”, English lessons for children in Casablanca and online" width="1600" height="1000">
+          </figure>
+          <figure class="deck-card deck-card--studio" data-card="2" aria-label="BillQuiry Studio">
+            <div class="chrome" aria-hidden="true"><i></i><i></i><i></i><span>BillQuiry Studio</span></div>
+            <div class="studio-art">
+              <div class="studio-art__top"><img src="assets/brand/bq-mark-light-128.png" alt="" width="128" height="101"><span class="studio-art__tag">For clients</span></div>
+              <div>
+                <h3>Made by the team<br>behind our <em>companies</em>.</h3>
+                <ul><li>Websites</li><li>Web apps</li><li>Learning platforms</li></ul>
               </div>
             </div>
-          </div>
+          </figure>
         </div>
-        <div class="ly-piece ly-piece--note" aria-hidden="true" data-ly-steps="700">
-          <div class="ui ui-panel ui-checks" data-ui="checklist">
-            <div class="ui-checks__head"><div class="ui-title">Launch checklist</div><span class="ui-spacer"></span><div class="ui-meta" data-checks-count>4 of 4</div></div>
-            <div class="ui-checks__bar"><i data-checks-bar style="--k:1"></i></div>
-            <ul class="ui-checks__list">
-              <li class="ui-check is-done" data-step><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Domain connected</span></li>
-              <li class="ui-check is-done" data-step><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Security certificate on</span></li>
-              <li class="ui-check is-done" data-step><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Email sending and receiving</span></li>
-              <li class="ui-check is-done" data-step><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Site live</span></li>
+        <div class="deck__caption" aria-live="polite"><span>Now showing <strong id="deck-name">Study BFA</strong></span><span class="deck__progress" aria-hidden="true"><span id="deck-bar"></span></span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FACTS -->
+  <div class="facts" aria-label="BillQuiry in numbers">
+    <div class="wrap facts__in">
+      <div class="fact" data-reveal><b><span data-count="3">3</span></b><span>companies under one roof</span></div>
+      <div class="fact" data-reveal><b><span data-count="13">13</span></b><span>university subjects on Study BFA</span></div>
+      <div class="fact" data-reveal><b><span data-count="120">120</span><sup>h</sup></b><span>of TEFL training behind The Teacher</span></div>
+      <div class="fact" data-reveal><b><span data-count="5">5</span></b><span>languages spoken by our founder</span></div>
+    </div>
+  </div>
+
+  <!-- COMPANIES -->
+  <section class="section" id="companies" aria-labelledby="companies-h">
+    <div class="wrap">
+      <div class="head">
+        <div>
+          <p class="eyebrow" data-reveal>Our companies</p>
+          <h2 class="h2" id="companies-h" data-reveal>Three companies,<br>one standard of <em>care</em>.</h2>
+        </div>
+        <p class="lead" data-reveal>Each one serves a different audience. All of them are designed, built and run in-house by BillQuiry, so the quality stays the same from one to the next.</p>
+      </div>
+
+      <div class="ventures">
+        <article class="venture venture--bfa" id="study-bfa" style="--i:0" aria-labelledby="v1">
+          <div class="venture__body">
+            <div class="venture__top"><span class="venture__num">01 / 03</span><span class="venture__tag">Education</span></div>
+            <div class="venture__brand"><span class="venture__mark"><img src="assets/brand/studybfa.svg" alt="" width="52" height="52"></span><h3 id="v1">Study BFA</h3></div>
+            <p class="venture__lead">A revision platform for students of Banking, Finance and Insurance.</p>
+            <p class="venture__text">Course summaries, PDF revision sheets, quizzes, flashcards, mind maps and video summaries, sorted by semester and subject so students find what they need fast.</p>
+            <ul class="venture__facts">
+              <li><b>13</b>subjects online</li>
+              <li><b>6</b>study tools per subject</li>
+              <li><b>Monthly</b>content updates</li>
             </ul>
+            <div class="venture__cta"><a class="link-arrow" href="https://studybfa.org" target="_blank" rel="noopener">Visit studybfa.org <svg aria-hidden="true"><use href="#i-out"/></svg></a></div>
           </div>
-        </div>
-      </div>
-    </div></div>
-  </section>
+          <div class="venture__media" aria-hidden="true">
+            <div class="browser"><div class="chrome"><i></i><i></i><i></i></div><div class="browser__view"><img src="assets/img/studybfa-desk.jpg" alt="" width="1600" height="1000" loading="lazy"></div></div>
+            <div class="phone"><img src="assets/img/studybfa-phone.jpg" alt="" width="780" height="1688" loading="lazy"></div>
+          </div>
+          <span class="venture__shade"></span>
+        </article>
 
-  <!-- SERVICES: three open cards, one per service, each with the thing it produces on a lit panel; the
-       web-app card's notifications are the group's one loop. -->
-  <section class="section" id="services" aria-labelledby="services-h">
-    <div class="wrap">
-      <div class="section-head">
-        <h2 id="services-h">Websites, web apps and learning platforms</h2>
-      </div>
-      <div class="grid">
-        <article class="card card--row card--open span-4 m-nolift">
-          <h3>Build your company website</h3>
-          <p>Fast, responsive sites for firms and professionals, with the domain and hosting handled.</p>
-          <div class="panel">
-            <div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max: 320px; --ax: max(24px, 50% - 160px); --ay: 40px; --ay-sm: 24px">
-              <div class="ui ui-panel ui-toggles" data-ui="toggles">
-                <div class="ui-head"><div class="ui-title">Your site</div><span class="ui-spacer"></span><div class="ui-meta" data-tg-count>3 of 3 on</div></div>
-                <ul class="ui-toggles__list">
-                  <li class="ui-tg"><span class="ui-tg__text"><span class="ui-tg__label">Mobile layout</span><span class="ui-tg__sub">Checked on phones and tablets</span></span><span class="ui-switch is-on" aria-hidden="true"><i></i></span></li>
-                  <li class="ui-tg"><span class="ui-tg__text"><span class="ui-tg__label">Contact form</span><span class="ui-tg__sub">Messages to your inbox</span></span><span class="ui-switch is-on" aria-hidden="true"><i></i></span></li>
-                  <li class="ui-tg"><span class="ui-tg__text"><span class="ui-tg__label">Downloadable CV</span><span class="ui-tg__sub">A PDF on your portfolio</span></span><span class="ui-switch is-on" aria-hidden="true"><i></i></span></li>
-                </ul>
-              </div>
-            </div></div>
+        <article class="venture venture--teacher" id="the-teacher" style="--i:1" aria-labelledby="v2">
+          <div class="venture__body">
+            <div class="venture__top"><span class="venture__num">02 / 03</span><span class="venture__tag">Tutoring</span></div>
+            <div class="venture__brand"><span class="venture__mark" style="background:#243E35"><svg viewBox="0 0 40 40" fill="none" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M10 10h13M16.5 10v17" stroke="#f5efe0"/><path d="M17 16h13M23.5 16v16" stroke="#d9bb7e"/></svg></span><h3 id="v2">The Teacher</h3></div>
+            <p class="venture__lead">One-to-one English lessons for children, at home in Casablanca or online.</p>
+            <p class="venture__text">A TEFL-certified teacher, lessons built around each child’s level and pace, and regular feedback for parents. Lessons can be held in French, Darija or English.</p>
+            <ul class="venture__facts">
+              <li><b>1 : 1</b>individual lessons</li>
+              <li><b>TEFL</b>certified teaching</li>
+              <li><b>2</b>formats, home or online</li>
+            </ul>
+            <div class="venture__cta"><a class="link-arrow" href="https://theteacher.ma" target="_blank" rel="noopener">Visit theteacher.ma <svg aria-hidden="true"><use href="#i-out"/></svg></a></div>
           </div>
+          <div class="venture__media" aria-hidden="true">
+            <div class="browser"><div class="chrome"><i></i><i></i><i></i></div><div class="browser__view"><img src="assets/img/teacher-desk.jpg" alt="" width="1600" height="1000" loading="lazy"></div></div>
+            <div class="phone"><img src="assets/img/teacher-phone.jpg" alt="" width="780" height="1688" loading="lazy"></div>
+          </div>
+          <span class="venture__shade"></span>
         </article>
-        <article class="card card--row card--open span-4 m-nolift">
-          <h3>Launch your own SaaS product</h3>
-          <p>Custom web applications and SaaS products, designed around the work your users do.</p>
-          <div class="panel">
-            <div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max: 340px; --ax: 24px; --ay: calc(100% - 180px); --ay-sm: calc(100% - 180px)" data-ui-loop>
-              <div class="ui ui-notify" data-ui="notify">
-                <ul class="ui-notify__list" data-notify-list>
-                  <li class="ui-note"><span class="ui-note__ico"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M3 3.5h10v9H3z"/><path d="M3 6.5h10"/></svg></span><span class="ui-note__text"><span class="ui-note__title">New booking<time>now</time></span><span class="ui-note__body">Thursday, 10:30, first visit</span></span></li>
-                  <li class="ui-note"><span class="ui-note__ico"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M4 2.5h5l3 3v8H4z"/><path d="M9 2.5v3h3"/></svg></span><span class="ui-note__text"><span class="ui-note__title">Invoice sent<time>4m</time></span><span class="ui-note__body">Paid by card on the same page</span></span></li>
-                  <li class="ui-note"><span class="ui-note__ico"><svg class="ui-icon" viewBox="0 0 16 16"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg></span><span class="ui-note__text"><span class="ui-note__title">Three users invited<time>12m</time></span><span class="ui-note__body">Each with their own login</span></span></li>
-                </ul>
-              </div>
-            </div></div>
+
+        <article class="venture venture--studio" id="studio" style="--i:2" aria-labelledby="v3">
+          <div class="venture__body">
+            <div class="venture__top"><span class="venture__num">03 / 03</span><span class="venture__tag">For businesses</span></div>
+            <div class="venture__brand"><span class="venture__mark" style="background:rgba(238,234,224,.08);padding:9px"><img src="assets/brand/bq-mark-light-128.png" alt="" width="128" height="101" style="object-fit:contain"></span><h3 id="v3">BillQuiry Studio</h3></div>
+            <p class="venture__lead">Websites and software for other businesses, made by the team that builds ours.</p>
+            <p class="venture__text">Company websites, web apps and online learning platforms. We agree the scope and price before work starts, set up your domain, hosting and email, and stay on after launch.</p>
+            <ul class="venture__facts">
+              <li><b>Fixed</b>quote before we start</li>
+              <li><b>Launch</b>domain, hosting, email</li>
+              <li><b>Support</b>after the site is live</li>
+            </ul>
+            <div class="venture__cta"><a class="btn btn--light" href="#contact" data-topic="A project with BillQuiry Studio">Start a project <svg aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
           </div>
-        </article>
-        <article class="card card--row card--open span-4 m-nolift">
-          <h3>Teach online with a course website</h3>
-          <p>Interactive learning platforms and clear online resources your students can follow.</p>
-          <div class="panel">
-            <div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max: 320px; --ax: max(24px, 50% - 160px); --ay: 40px; --ay-sm: 24px">
-              <div class="ui ui-panel ui-checks" data-ui="checklist">
-                <div class="ui-checks__head"><div class="ui-title">Module 1</div><span class="ui-spacer"></span><div class="ui-meta" data-checks-count>2 of 4</div></div>
-                <div class="ui-checks__bar"><i data-checks-bar style="--k:0.5"></i></div>
-                <ul class="ui-checks__list">
-                  <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Watch the introduction</span></li>
-                  <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Read the first lesson</span></li>
-                  <li class="ui-check"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Take the short quiz</span></li>
-                  <li class="ui-check"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Download the worksheet</span></li>
-                </ul>
-              </div>
-            </div></div>
+          <div class="venture__media" aria-hidden="true">
+            <div class="browser"><div class="chrome"><i></i><i></i><i></i></div><div class="browser__view"><img src="assets/img/teacher-desk2.jpg" alt="" width="1600" height="1000" loading="lazy"></div></div>
+            <div class="browser browser--2"><div class="chrome"><i></i><i></i><i></i></div><div class="browser__view"><img src="assets/img/studybfa-desk2.jpg" alt="" width="1600" height="1000" loading="lazy"></div></div>
           </div>
+          <span class="venture__shade"></span>
         </article>
       </div>
     </div>
   </section>
 
-  <!-- PROMISE: the one statement, word-highlight -->
-  <section class="section statement" id="promise" data-moment="word-highlight" aria-label="How we price">
+  <!-- APPROACH -->
+  <section class="section approach" id="approach" aria-labelledby="approach-h">
     <div class="wrap">
-      <p class="t-label">How we price</p>
-      <p class="mo-wh__text">We agree the scope and the price with you <strong>before any work starts</strong>. Then we design, build and launch it, and we can stay on for updates, renewals and support.</p>
-    </div>
-  </section>
-
-  <!-- PROCESS: the four steps as rows beside the project's calendar (the dates that matter as its events) -->
-  <section class="section" id="process" aria-labelledby="process-h">
-    <div class="wrap">
-      <div class="grid">
-        <div class="span-6 stack-6">
-          <h2 id="process-h">How a project runs, in 4 steps</h2>
-          <ul class="rows">
-            <li><span class="rows__name">Agree the scope</span><p>We listen, write down what you need and agree the price before anything starts.</p><span class="rows__value">Step 1</span></li>
-            <li><span class="rows__name">Design the look</span><p>A visual direction made for your business and the people you want to reach.</p><span class="rows__value">Step 2</span></li>
-            <li><span class="rows__name">Build it properly</span><p>Fast pages, secure forms and a layout that works on every screen size.</p><span class="rows__value">Step 3</span></li>
-            <li><span class="rows__name">Launch and look after it</span><p>Domain, hosting and launch handled, with ongoing support if you want it.</p><span class="rows__value">Step 4</span></li>
-          </ul>
-        </div>
-        <div class="frame frame--lit frame--fill span-6 start-7" data-visual role="img" aria-label="A project calendar with the design week marked and three dates: scope agreed, design review and launch">
-          <div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max: 440px; --ax: max(24px, 50% - 220px); --ay: 48px; --ay-sm: 24px" data-ui-loop>
-            <div class="ui ui-panel ui-calendar" data-ui="calendar" data-start="8" data-end="12" data-month="Mar">
-              <div class="ui-cal__head">
-                <div class="ui-cal__month">March <span>2027</span></div>
-                <span class="ui-spacer"></span>
-                <span class="ui-chip ui-chip--plain ui-chip--ink" data-cal-range>Mar 8 – 12</span>
-              </div>
-              <div class="ui-cal__dow" aria-hidden="true"><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span><span>Su</span></div>
-              <div class="ui-cal__days">
-                  <span class="ui-cal__d" data-d="1"><b>1</b></span><span class="ui-cal__d is-today" data-d="2"><b>2</b></span><span class="ui-cal__d" data-d="3"><b>3</b></span><span class="ui-cal__d" data-d="4"><b>4</b></span><span class="ui-cal__d" data-d="5"><b>5</b></span><span class="ui-cal__d" data-d="6"><b>6</b></span><span class="ui-cal__d" data-d="7"><b>7</b></span>
-                  <span class="ui-cal__d is-start" data-d="8"><b>8</b></span><span class="ui-cal__d is-in" data-d="9"><b>9</b></span><span class="ui-cal__d is-in" data-d="10"><b>10</b></span><span class="ui-cal__d is-in" data-d="11"><b>11</b></span><span class="ui-cal__d is-end" data-d="12"><b>12</b></span><span class="ui-cal__d" data-d="13"><b>13</b></span><span class="ui-cal__d" data-d="14"><b>14</b></span>
-                  <span class="ui-cal__d" data-d="15"><b>15</b></span><span class="ui-cal__d" data-d="16"><b>16</b></span><span class="ui-cal__d" data-d="17"><b>17</b></span><span class="ui-cal__d" data-d="18"><b>18</b></span><span class="ui-cal__d" data-d="19"><b>19</b></span><span class="ui-cal__d" data-d="20"><b>20</b></span><span class="ui-cal__d" data-d="21"><b>21</b></span>
-                  <span class="ui-cal__d" data-d="22"><b>22</b></span><span class="ui-cal__d" data-d="23"><b>23</b></span><span class="ui-cal__d is-mark" data-d="24"><b>24</b></span><span class="ui-cal__d" data-d="25"><b>25</b></span><span class="ui-cal__d" data-d="26"><b>26</b></span><span class="ui-cal__d" data-d="27"><b>27</b></span><span class="ui-cal__d" data-d="28"><b>28</b></span>
-                  <span class="ui-cal__d" data-d="29"><b>29</b></span><span class="ui-cal__d" data-d="30"><b>30</b></span><span class="ui-cal__d" data-d="31"><b>31</b></span><span class="ui-cal__d is-out"><b>1</b></span><span class="ui-cal__d is-out"><b>2</b></span><span class="ui-cal__d is-out"><b>3</b></span><span class="ui-cal__d is-out"><b>4</b></span>
-              </div>
-              <div class="ui-cal__events">
-                <div class="ui-cal__ev" data-ev="2"><span class="ui-cal__date"><b>2</b><i>Mar</i></span><span class="ui-cal__evtext"><span class="ui-cal__evtitle">Scope agreed</span><span class="ui-cal__evsub">One price, signed off</span></span></div>
-                <div class="ui-cal__ev" data-ev="12"><span class="ui-cal__date"><b>12</b><i>Mar</i></span><span class="ui-cal__evtext"><span class="ui-cal__evtitle">Design review</span><span class="ui-cal__evsub">Your comments on the first look</span></span></div>
-                <div class="ui-cal__ev" data-ev="24"><span class="ui-cal__date"><b>24</b><i>Mar</i></span><span class="ui-cal__evtext"><span class="ui-cal__evtitle">Launch</span><span class="ui-cal__evsub">Domain connected, site live</span></span></div>
-              </div>
-            </div>
-          </div></div>
-        </div>
+      <p class="eyebrow" data-reveal>Our approach</p>
+      <h2 class="sr-only" id="approach-h">Our approach</h2>
+      <p class="manifesto" id="manifesto">Every BillQuiry company starts with a problem we have lived ourselves: students who needed clearer revision, a learner who arrived in China without a word of Chinese, and businesses that deserved better websites.</p>
+      <div class="principles">
+        <div class="principle" data-reveal><span class="n">01</span><h3>Useful first</h3><p>We only build what solves a real need we have seen up close, for students, parents or business owners.</p></div>
+        <div class="principle" data-reveal><span class="n">02</span><h3>Made in-house</h3><p>Design, code and content are done by our own team. Nothing is handed off, so quality stays in our hands.</p></div>
+        <div class="principle" data-reveal><span class="n">03</span><h3>Built to last</h3><p>We keep improving what we launch. Study BFA gets new content every month, long after its first release.</p></div>
       </div>
     </div>
   </section>
 
-  <!-- SCOPE: the dark band and the app-frame. The project's items beside the written scope and quote; the
-       open pane is the band's one loop. line-carries-colour brings the dark ground in. -->
-  <section class="section ground-inverse" id="scope" aria-labelledby="scope-h" data-moment="line-carries-colour" data-moment-opts='{"from": "base"}'>
-    <div class="wrap">
-      <div class="grid">
-        <h2 id="scope-h" class="span-5">Your scope and price, written first</h2>
-        <p class="span-6 start-7">We list the pages, features and services you need, put one price on them and agree the timeline with you. Nothing is built before you say yes. <a class="link" href="#start">Start a project</a></p>
+  <!-- FOUNDER -->
+  <section class="section founder" id="founder" aria-labelledby="founder-h">
+    <div class="wrap founder__grid">
+      <div class="portrait" data-reveal aria-hidden="true">
+        <div class="portrait__top"><img src="assets/brand/bq-mark-light-128.png" alt="" width="128" height="101"><span>Founder</span></div>
+        <div class="portrait__mono">hg.</div>
+        <div><div class="portrait__name">Hamza Ghouzlani</div><div class="portrait__role">Founder, BillQuiry LLC</div></div>
       </div>
-      <div class="ui app fill" role="img" aria-label="A project's items listed beside its written scope, with the price and the hosting terms marked" data-ui-pause-host>
-        <div class="app__pane app__pane--list">
-          <div class="ui ui-panel ui-win" data-ui="window" data-open="Proposed" data-work="Reviewing" data-done="Agreed">
-            <div class="ui-win__bar">
-              <span class="ui-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-              <span class="ui-win__crumb">Scope <i>/</i> <b>Website and email</b></span>
-            </div>
-            <div class="ui-win__body">
-              <nav class="ui-win__side" aria-hidden="true">
-                <span class="ui-win__nav is-on">Items<em>9</em></span>
-                <span class="ui-win__nav">Agreed<em>6</em></span>
-                <span class="ui-win__nav">Open<em>3</em></span>
-              </nav>
-              <div class="ui-win__main">
-                <ul class="ui-win__rows">
-                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="1">1</span><span class="ui-win__who">Home page</span><span class="ui-win__sub">Design and build</span><span class="ui-win__st is-done" data-st>Agreed</span></li>
-                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="1">2</span><span class="ui-win__who">Services page</span><span class="ui-win__sub">Three services, one layout</span><span class="ui-win__st is-done" data-st>Agreed</span></li>
-                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="1">3</span><span class="ui-win__who">About page</span><span class="ui-win__sub">Team and history</span><span class="ui-win__st is-done" data-st>Agreed</span></li>
-                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="1">4</span><span class="ui-win__who">Contact form</span><span class="ui-win__sub">To your inbox</span><span class="ui-win__st is-done" data-st>Agreed</span></li>
-                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="3">5</span><span class="ui-win__who">Domain</span><span class="ui-win__sub">Registered for one year</span><span class="ui-win__st is-done" data-st>Agreed</span></li>
-                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="3">6</span><span class="ui-win__who">Hosting</span><span class="ui-win__sub">Set up and paid yearly</span><span class="ui-win__st is-done" data-st>Agreed</span></li>
-                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="3">7</span><span class="ui-win__who">Business email</span><span class="ui-win__sub">Two mailboxes</span><span class="ui-win__st" data-st>Reviewing</span></li>
-                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="4">8</span><span class="ui-win__who">Portfolio page</span><span class="ui-win__sub">Optional, with your CV</span><span class="ui-win__st" data-st>Proposed</span></li>
-                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="4">9</span><span class="ui-win__who">Support plan</span><span class="ui-win__sub">Updates and renewals</span><span class="ui-win__st" data-st>Proposed</span></li>
-                </ul>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="app__pane app__pane--open" data-ui-loop>
-          <div class="ui ui-doc" data-ui="doc">
-            <article class="ui-doc__page">
-              <div class="ui-doc__label">Scope and quote, version 2</div>
-              <div class="ui-doc__title">1. What we build</div>
-              <div class="ui-doc__text">A four-page website: home, services, about and contact, designed for phones, tablets and desktops.</div>
-              <div class="ui-doc__text">The price covers design, build and launch. <mark class="ui-doc__mark is-on" data-kind="Price" data-msg="One fixed price for the items marked Agreed." data-where="Section 4, Payment">It does not change once agreed</mark> unless you add an item.</div>
-              <div class="ui-doc__title">2. What we set up</div>
-              <div class="ui-doc__text">Your domain, DNS and hosting, connected and tested before launch. <mark class="ui-doc__mark" data-kind="Renewal" data-msg="Domain and hosting renew yearly in your name." data-where="Section 5, Renewals">Renewals are listed with their dates</mark> so nothing lapses.</div>
-              <div class="ui-doc__text">Business email on your own domain, with two mailboxes to start.</div>
-              <div class="ui-doc__title">3. After launch</div>
-              <div class="ui-doc__text">Content updates, maintenance and renewals can be added as a support plan at any time.</div>
-            </article>
-            <aside class="ui-doc__note ui-panel is-on" aria-live="polite">
-              <div class="ui-doc__kind"><span class="ui-doc__dot"></span><span data-doc-kind>Price</span></div>
-              <div class="ui-doc__msg" data-doc-msg>One fixed price for the items marked Agreed.</div>
-              <div class="ui-doc__where" data-doc-where>Section 4, Payment</div>
-            </aside>
-          </div>
-        </div>
+      <div class="founder__body">
+        <p class="eyebrow" data-reveal>The founder</p>
+        <h2 class="h2" id="founder-h" data-reveal>Engineer, finance student <em>and</em> teacher.</h2>
+        <p class="lead" data-reveal>Hamza Ghouzlani founded BillQuiry to bring his work under one roof. He studies Banking, Finance and Insurance in Casablanca, trained as a software engineer in China, and teaches English as a TEFL-certified tutor.</p>
+        <ol class="timeline">
+          <li data-reveal><time>2024 – 2025</time><div><strong>Software engineering, Qingdao</strong><span>One year at China University of Petroleum, learning Chinese from zero.</span></div></li>
+          <li data-reveal><time>2025 – now</time><div><strong>Banking, Finance &amp; Insurance, Casablanca</strong><span>DUT at EST Casablanca, while building Study BFA.</span></div></li>
+          <li data-reveal><time>Today</time><div><strong>BillQuiry LLC</strong><span>Running Study BFA, The Teacher and BillQuiry Studio.</span></div></li>
+        </ol>
+        <ul class="langs" aria-label="Languages spoken" data-reveal><li>Arabic</li><li>Tamazight</li><li>French</li><li>English</li><li>Mandarin</li></ul>
       </div>
     </div>
   </section>
 
-
-
-  <!-- QUESTIONS: every answer open -->
-  <section class="section" id="questions" aria-labelledby="questions-h">
-    <div class="wrap">
-      <div class="grid">
-        <div class="span-5 stack-4">
-          <h2 id="questions-h">Questions</h2>
-          <p>Anything else, write to us and we answer it in the reply.</p>
-          <p><a class="link" href="#start">Ask us directly</a></p>
-        </div>
-        <div class="faq span-6 start-7">
-          <div class="faq__item"><h3>How much does a website or app cost?</h3><p>It depends on the scope, the features and the services you add. You get one clear quote before work begins.</p></div>
-          <div class="faq__item"><h3>Who do you build websites for?</h3><p>Professionals, educators, graduates and businesses that need a website, a portfolio or a practical piece of software.</p></div>
-          <div class="faq__item"><h3>Do you set up hosting and email for my website?</h3><p>Yes. Your domain, hosting, DNS and business email can all be part of the agreed package.</p></div>
-          <div class="faq__item"><h3>Can you help with my CV or portfolio?</h3><p>Yes. We build personal portfolios, refine CVs and add a downloadable version to your site.</p></div>
-          <div class="faq__item"><h3>Do you offer support after launch?</h3><p>Yes. Maintenance, content updates and renewals can be included in a support plan.</p></div>
-        </div>
+  <!-- CONTACT -->
+  <section class="contact" id="contact" aria-labelledby="contact-h">
+    <div class="wrap contact__grid">
+      <div>
+        <p class="eyebrow" data-reveal>Contact</p>
+        <h2 class="h2" id="contact-h" data-reveal>Let’s build something <em>worth keeping</em>.</h2>
+        <a class="contact__mail" href="mailto:admin@billquiry.com" data-reveal>admin@billquiry.com</a>
+        <ol class="contact__routes">
+          <li data-reveal><span class="n">01</span><div><strong>A website or app</strong><span>Tell us about your business and what you need built.</span></div></li>
+          <li data-reveal><span class="n">02</span><div><strong>Partnerships</strong><span>Schools, teachers and companies working in education.</span></div></li>
+          <li data-reveal><span class="n">03</span><div><strong>Study BFA or The Teacher</strong><span>Questions about one of our companies.</span></div></li>
+        </ol>
       </div>
+      <form class="form" id="contact-form" data-reveal novalidate>
+        <p class="form__title">Write to us</p>
+        <div class="form__row">
+          <div class="field"><label for="f-name">Your name</label><input id="f-name" name="name" autocomplete="name" required></div>
+          <div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
+        </div>
+        <div class="field"><label for="f-topic">Topic</label>
+          <select id="f-topic" name="topic">
+            <option>A project with BillQuiry Studio</option>
+            <option>A partnership</option>
+            <option>Study BFA</option>
+            <option>The Teacher</option>
+            <option>Something else</option>
+          </select>
+        </div>
+        <div class="field"><label for="f-msg">Message</label><textarea id="f-msg" name="message" required placeholder="A few lines about what you have in mind"></textarea></div>
+        <button class="btn btn--primary" type="submit">Send message <svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
+        <p class="form__note">This opens your email app with your message ready to send.</p>
+        <p class="form__status" id="form-status" role="status"></p>
+      </form>
     </div>
   </section>
-
-  <!-- START: the enquiry form on the split, what is set up with every launch as a hub diagram beside the words -->
-  <section class="section" id="start" aria-labelledby="start-h">
-    <div class="wrap">
-      <div class="grid">
-        <div class="span-6 stack-4">
-          <h2 id="start-h">Tell us about your project</h2>
-          <p>Send a short description and we reply with the next steps, the scope and a price. Your email app opens so you can check the message before it goes.</p>
-          <div class="panel frame">
-            <div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max: 360px; --ax: max(24px, 50% - 180px); --ay: 40px; --ay-sm: 24px">
-              <div class="ui ui-panel ui-toggles" data-ui="toggles">
-                <div class="ui-head"><div class="ui-title">Set up at launch</div><span class="ui-spacer"></span><div class="ui-meta" data-tg-count>5 of 5 on</div></div>
-                <ul class="ui-toggles__list">
-                  <li class="ui-tg"><span class="ui-tg__text"><span class="ui-tg__label">Domain</span><span class="ui-tg__sub">Registered in your name</span></span><span class="ui-switch is-on" aria-hidden="true"><i></i></span></li>
-                  <li class="ui-tg"><span class="ui-tg__text"><span class="ui-tg__label">DNS records</span><span class="ui-tg__sub">Pointing to your site</span></span><span class="ui-switch is-on" aria-hidden="true"><i></i></span></li>
-                  <li class="ui-tg"><span class="ui-tg__text"><span class="ui-tg__label">Hosting</span><span class="ui-tg__sub">Fast and backed up</span></span><span class="ui-switch is-on" aria-hidden="true"><i></i></span></li>
-                  <li class="ui-tg"><span class="ui-tg__text"><span class="ui-tg__label">Security certificate</span><span class="ui-tg__sub">The padlock in the address bar</span></span><span class="ui-switch is-on" aria-hidden="true"><i></i></span></li>
-                  <li class="ui-tg"><span class="ui-tg__text"><span class="ui-tg__label">Business email</span><span class="ui-tg__sub">On your own domain</span></span><span class="ui-switch is-on" aria-hidden="true"><i></i></span></li>
-                </ul>
-              </div>
-            </div></div>
-          </div>
-        </div>
-        <form class="form span-6 start-7" action="mailto:admin@billquiry.com" method="post" enctype="text/plain" data-endpoint="" novalidate>
-          <div class="field"><label for="f-name">Name</label>
-            <input id="f-name" name="name" type="text" autocomplete="name" required aria-describedby="f-name-err">
-            <p class="field__error" id="f-name-err" hidden>Write your name, so we know who to reply to.</p></div>
-          <div class="field"><label for="f-email">Email</label>
-            <input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="f-email-err">
-            <p class="field__error" id="f-email-err" hidden>Write an email address with an @, like name@company.com.</p></div>
-          <div class="field"><label for="f-service">What you need</label>
-            <select id="f-service" name="service">
-              <option>Website or portfolio</option>
-              <option>Web app or SaaS product</option>
-              <option>Learning platform</option>
-              <option>Something else</option>
-            </select></div>
-          <div class="field field--full"><label for="f-details">Project details</label>
-            <textarea id="f-details" name="details" rows="4" required aria-describedby="f-details-err"></textarea>
-            <p class="field__error" id="f-details-err" hidden>Write a line or two about what you want built.</p></div>
-          <div class="btn-row"><button class="btn btn--primary" type="submit">Start a project</button></div>
-          <p class="form__status" role="status" data-form-status></p>
-          <p class="t-small muted">The message goes to admin@billquiry.com.</p>
-        </form>
-      </div>
-    </div>
-  </section>
-
 </main>
 
-<footer class="footer closing" id="contact" aria-labelledby="close-h">
+<footer class="footer">
   <div class="wrap">
-    <div class="closing__cta close--word">
-      <div class="section-head--split">
-        <div><h2 id="close-h">Start your website or app</h2><p class="t-lead">Send us a few lines. We reply with the next steps and a price.</p></div>
-        <a class="btn btn--primary" href="#start">Start a project<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+    <div class="footer__cols">
+      <div class="footer__about">
+        <a class="brand" href="#top"><img src="assets/brand/bq-mark-light-128.png" alt="" width="34" height="27">BillQuiry</a>
+        <p>BillQuiry LLC is the parent company of Study BFA, The Teacher and BillQuiry Studio.</p>
       </div>
-      <p class="close__word" aria-hidden="true">BillQuiry</p>
+      <div><h4>Companies</h4><ul><li><a href="https://studybfa.org" target="_blank" rel="noopener">Study BFA</a></li><li><a href="https://theteacher.ma" target="_blank" rel="noopener">The Teacher</a></li><li><a href="#studio">BillQuiry Studio</a></li></ul></div>
+      <div><h4>BillQuiry</h4><ul><li><a href="#approach">Approach</a></li><li><a href="#founder">Founder</a></li><li><a href="#contact">Contact</a></li></ul></div>
+      <div><h4>Get in touch</h4><ul><li><a href="mailto:admin@billquiry.com">admin@billquiry.com</a></li><li><span style="color:var(--on-dark-muted)">Casablanca, Morocco</span></li></ul></div>
     </div>
-    <div class="closing__links">
-      <div class="grid">
-        <div class="span-4 stack-4">
-          <a class="nav__logo" href="#top"><img src="assets/brand/bq-mark-64.png" alt="" width="79" height="64" loading="lazy">BillQuiry</a>
-          <p class="footer__lede">Websites, web apps and learning platforms, built and launched.</p>
-        </div>
-        <div class="span-2 footer__col"><h3>Services</h3><ul><li><a href="#services">Websites</a></li><li><a href="#services">Web apps</a></li><li><a href="#services">Learning platforms</a></li></ul></div>
-        <div class="span-2 footer__col"><h3>Process</h3><ul><li><a href="#process">The 4 steps</a></li><li><a href="#promise">How we price</a></li></ul></div>
-        <div class="span-2 footer__col"><h3>Scope</h3><ul><li><a href="#scope">How we quote</a></li><li><a href="#start">Project form</a></li></ul></div>
-        <div class="span-2 footer__col"><h3>Questions</h3><ul><li><a href="#questions">Answers</a></li><li><a href="mailto:admin@billquiry.com">Email us</a></li></ul></div>
-      </div>
-      <div class="footer__legal">
-        <span>&copy; 2026 BillQuiry LLC</span>
-        <div class="socials"></div>
-      </div>
-    </div>
+    <div class="footer__word" id="footer-word" aria-hidden="true">BillQuiry</div>
+    <div class="footer__base"><span>© <span id="year">2026</span> BillQuiry LLC. All rights reserved.</span><a href="#top">Back to top ↑</a></div>
   </div>
 </footer>
 
-<script type="module" src="assets/system.js"></script>
-<script type="module" src="assets/motion/motion.js"></script>
-<script type="module" src="assets/layout/layout.js"></script>
+<script src="assets/vendor/gsap.min.js" defer></script>
+<script src="assets/vendor/ScrollTrigger.min.js" defer></script>
+<script src="assets/vendor/SplitText.min.js" defer></script>
+<script src="assets/vendor/lenis.min.js" defer></script>
+<script src="assets/site.js" defer></script>
 </body>
 </html>
