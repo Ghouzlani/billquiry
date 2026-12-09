@@ -321,53 +321,27 @@
   }
 
 
-  /* ================= hero: pictures that follow the mouse ================= */
-  if (motion && finePointer) (function () {
-    var heroEl = $('.hero'), layer = $('#hero-trail');
-    var looks = [
-      ['#F3F0E8', '#FBF8F1', '#141613', '#E07A55', 'land', 'Hello.'],
-      ['#151B17', '#1E2721', '#EEEAE0', '#9CC9A8', 'chart', 'Revenue'],
-      ['#E9E3F7', '#F7F4FD', '#1E1A2B', '#8E7CD6', 'grid', 'Works'],
-      ['#2A1E14', '#3A2A1C', '#F3E6D0', '#D9A35E', 'land', 'Menu'],
-      ['#DDEBFA', '#F2F7FD', '#12243A', '#3D7CC9', 'chart', 'Lesson 3'],
-      ['#EBA382', '#F6CDB8', '#3B1D10', '#C2532C', 'land', 'Studio'],
-      ['#CFE3D4', '#EEF6F0', '#14261A', '#3F8A5A', 'grid', 'Shop'],
-      ['#E8A0B4', '#F8DCE4', '#3A1420', '#B8476A', 'land', 'Bonjour'],
-      ['#1B2233', '#242D42', '#E8ECF6', '#9EC2EE', 'grid', 'Gallery']
-    ];
-    var cards = looks.map(function (l) {
-      var el = document.createElement('div');
-      el.className = 'tc';
-      el.style.cssText = '--c1:' + l[0] + ';--c2:' + l[1] + ';--c3:' + l[2] + ';--c4:' + l[3] + ';color:' + l[2];
-      var inner = '<span class="tc__h">' + l[5] + '</span><span class="tc__l" style="width:70%"></span><span class="tc__l" style="width:48%"></span>';
-      if (l[4] === 'land') inner += '<span class="tc__btn"></span><span class="tc__img"></span>';
-      if (l[4] === 'grid') inner += '<span class="tc__grid"><i></i><i></i><i></i><i></i><i></i><i></i></span>';
-      if (l[4] === 'chart') inner += '<svg class="tc__chart" viewBox="0 0 100 40" preserveAspectRatio="none"><path d="M0 34C12 30 18 22 30 24S48 12 60 14 80 4 100 6"/></svg>';
-      el.innerHTML = '<div class="tc__bar"><i></i><i></i><i></i></div><div class="tc__body">' + inner + '</div>';
-      layer.appendChild(el);
-      return el;
+  /* ================= hero: layered picture that moves with the mouse ================= */
+  if (motion) (function () {
+    var heroEl = $('.hero'), layers = $$('#hero-pic .hp');
+    layers.forEach(function (l) {
+      var d = parseFloat(l.dataset.d);
+      // scroll: nearer layers travel further, so the scene keeps its depth as it leaves
+      gsap.to(l, { yPercent: 2 + d * 10, ease: 'none', scrollTrigger: { trigger: heroEl, start: 'top top', end: 'bottom top', scrub: true } });
+      if (!finePointer) return;
+      l._x = gsap.quickTo(l, 'x', { duration: 1.4, ease: 'power3.out' });
+      l._y = gsap.quickTo(l, 'y', { duration: 1.4, ease: 'power3.out' });
     });
-    var last = null, n = 0, z = 1;
-    function spawn(x, y, dx, dy) {
-      var el = cards[n++ % cards.length];
-      gsap.killTweensOf(el);
-      el.style.zIndex = ++z;
-      var w = el.offsetWidth, h = el.offsetHeight, rot = gsap.utils.random(-9, 9);
-      gsap.set(el, { x: x - w / 2, y: y - h / 2, rotation: rot - dx * 0.04, scale: 0.55, autoAlpha: 0 });
-      gsap.timeline()
-        .to(el, { autoAlpha: 1, scale: 1, x: '+=' + dx * 0.45, y: '+=' + dy * 0.45, rotation: rot, duration: 0.7, ease: 'expo.out' })
-        .to(el, { autoAlpha: 0, scale: 0.82, y: '+=36', duration: 0.8, ease: 'power2.in' }, 0.75);
-    }
+    // intro: the sky settles, then the ridges rise one after another, back to front
+    gsap.from($$('#hero-pic .hp > *'), { y: function (k) { return 30 + k * 14; }, opacity: 0, duration: 2, ease: 'expo.out', stagger: 0.09, delay: 0.1 });
+    if (!finePointer) return;
+    var sun = $('#hero-pic .hp--sun'), sunX = gsap.quickTo(sun, 'x', { duration: 1.8, ease: 'power3.out' }), sunY = gsap.quickTo(sun, 'y', { duration: 1.8, ease: 'power3.out' });
     heroEl.addEventListener('pointermove', function (e) {
-      if (e.target.closest('#builder')) { last = null; return; }
-      var r = heroEl.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
-      if (!last) { last = { x: x, y: y }; return; }
-      var dx = x - last.x, dy = y - last.y;
-      if (Math.hypot(dx, dy) < 120) return;
-      last = { x: x, y: y };
-      spawn(x, y, dx, dy);
+      var r = heroEl.getBoundingClientRect(), nx = (e.clientX - r.left) / r.width - 0.5, ny = Math.min(1, (e.clientY - r.top) / innerHeight) - 0.5;
+      layers.forEach(function (l) { if (l === sun) return; var d = parseFloat(l.dataset.d); l._x(-nx * 70 * d); l._y(-ny * 26 * d); });
+      sunX(nx * 180); sunY(ny * 50);
     });
-    heroEl.addEventListener('pointerleave', function () { last = null; });
+    heroEl.addEventListener('pointerleave', function () { layers.forEach(function (l) { if (l !== sun) { l._x(0); l._y(0); } }); sunX(0); sunY(0); });
   })();
 
   if (!G) return;
@@ -393,7 +367,6 @@
 
     /* builder tilts flat as you scroll */
     gsap.fromTo('#builder-frame', { rotateX: 16, scale: 0.94 }, { rotateX: 0, scale: 1, ease: 'none', scrollTrigger: { trigger: '#builder', start: 'top 95%', end: 'top 25%', scrub: 0.6 } });
-    gsap.to('.hero__glow', { yPercent: 30, opacity: 0.4, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
     whileVisible($('#builder'), function () { bVisible = true; builderPause(bPaused); if (life) life.play(); }, function () { bVisible = false; builderPause(bPaused); if (life) life.pause(); });
 
     /* reveals */
