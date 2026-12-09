@@ -245,25 +245,39 @@
   }
   $('#folio-shuffle').addEventListener('click', function () { if (folioAuto) { folioAuto.kill(); folioAuto = null; } shuffle(); });
 
-  /* 06: included list */
-  var incItems = $$('.inc-item'), panes = $$('.inc-pane'), incCur = 0;
+  /* 06: included list (auto-advances on desktop, each step has its own colour) */
+  var incItems = $$('.inc-item'), panes = $$('.inc-pane'), incBars = $$('.inc-prog'), incPreview = $('.inc-preview'), incCur = 0, incProg = null, incAutoOn = false;
+  var incWide = matchMedia('(min-width: 1101px)');
+  function incRun() {
+    if (!G) return;
+    if (incProg) { incProg.kill(); incProg = null; }
+    gsap.to(incBars.filter(function (b, k) { return k !== incCur; }), { scaleX: 0, duration: 0.4, ease: 'power2.out', overwrite: true });
+    if (!motion || !incAutoOn || !incWide.matches) { gsap.to(incBars[incCur], { scaleX: 0, duration: 0.3, overwrite: true }); return; }
+    incProg = gsap.fromTo(incBars[incCur], { scaleX: 0 }, { scaleX: 1, duration: 5, ease: 'none', overwrite: true, onComplete: function () { setInc((incCur + 1) % incItems.length); } });
+  }
   function setInc(i) {
     if (i === incCur) return;
     var prev = panes[incCur], next = panes[i];
     incItems.forEach(function (it, k) { it.classList.toggle('is-on', k === i); $('button', it).setAttribute('aria-expanded', k === i ? 'true' : 'false'); });
     incCur = i;
+    incPreview.style.setProperty('--a', next.style.getPropertyValue('--a'));
     if (!motion) { prev.hidden = true; next.hidden = false; return; }
+    incRun();
     gsap.to(prev, { opacity: 0, y: -16, duration: 0.3, ease: 'power2.in', onComplete: function () { prev.hidden = true; gsap.set(prev, { clearProps: 'all' }); } });
     next.hidden = false;
     gsap.fromTo(next, { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.8, delay: 0.15, ease: 'expo.out' });
     if (window.DrawSVGPlugin) gsap.fromTo($$('.icon > *', next), { drawSVG: '0%' }, { drawSVG: '100%', duration: 1.2, delay: 0.2, ease: 'power2.inOut', stagger: 0.08 });
     gsap.fromTo($('.big', next), { yPercent: 30, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 1, delay: 0.2, ease: 'expo.out' });
+    gsap.fromTo($('.orb', next), { scale: 0.6, opacity: 0 }, { scale: 1, opacity: 1, duration: 1.1, delay: 0.15, ease: 'expo.out' });
+    gsap.fromTo($$('.chips span', next), { y: 14, opacity: 0 }, { y: 0, opacity: 1, duration: 0.7, delay: 0.4, stagger: 0.07, ease: 'expo.out' });
+    gsap.fromTo($('.t', incItems[i]), { x: 0 }, { x: 10, duration: 0.6, ease: 'expo.out', clearProps: 'x' });
   }
   incItems.forEach(function (it, k) {
     var b = $('button', it);
-    b.addEventListener('click', function () { setInc(k); });
-    if (finePointer) b.addEventListener('mouseenter', function () { if (matchMedia('(min-width: 1101px)').matches) setInc(k); });
+    b.addEventListener('click', function () { if (k === incCur) incRun(); else setInc(k); });
+    if (finePointer) b.addEventListener('mouseenter', function () { if (incWide.matches) { if (k === incCur) return; setInc(k); } });
   });
+  if (G && motion) whileVisible($('#inc-list'), function () { incAutoOn = true; incRun(); }, function () { incAutoOn = false; incRun(); });
 
   /* ================= FAQ accordion ================= */
   $$('.faq-list details').forEach(function (d) {
@@ -305,6 +319,56 @@
       c.addEventListener('pointermove', function (e) { var r = c.getBoundingClientRect(); c.style.setProperty('--x', (e.clientX - r.left) + 'px'); c.style.setProperty('--y', (e.clientY - r.top) + 'px'); });
     });
   }
+
+
+  /* ================= hero: pictures that follow the mouse ================= */
+  if (motion && finePointer) (function () {
+    var heroEl = $('.hero'), layer = $('#hero-trail');
+    var looks = [
+      ['#F3F0E8', '#FBF8F1', '#141613', '#E07A55', 'land', 'Hello.'],
+      ['#151B17', '#1E2721', '#EEEAE0', '#9CC9A8', 'chart', 'Revenue'],
+      ['#E9E3F7', '#F7F4FD', '#1E1A2B', '#8E7CD6', 'grid', 'Works'],
+      ['#2A1E14', '#3A2A1C', '#F3E6D0', '#D9A35E', 'land', 'Menu'],
+      ['#DDEBFA', '#F2F7FD', '#12243A', '#3D7CC9', 'chart', 'Lesson 3'],
+      ['#EBA382', '#F6CDB8', '#3B1D10', '#C2532C', 'land', 'Studio'],
+      ['#CFE3D4', '#EEF6F0', '#14261A', '#3F8A5A', 'grid', 'Shop'],
+      ['#E8A0B4', '#F8DCE4', '#3A1420', '#B8476A', 'land', 'Bonjour'],
+      ['#1B2233', '#242D42', '#E8ECF6', '#9EC2EE', 'grid', 'Gallery']
+    ];
+    var cards = looks.map(function (l) {
+      var el = document.createElement('div');
+      el.className = 'tc';
+      el.style.cssText = '--c1:' + l[0] + ';--c2:' + l[1] + ';--c3:' + l[2] + ';--c4:' + l[3] + ';color:' + l[2];
+      var inner = '<span class="tc__h">' + l[5] + '</span><span class="tc__l" style="width:70%"></span><span class="tc__l" style="width:48%"></span>';
+      if (l[4] === 'land') inner += '<span class="tc__btn"></span><span class="tc__img"></span>';
+      if (l[4] === 'grid') inner += '<span class="tc__grid"><i></i><i></i><i></i><i></i><i></i><i></i></span>';
+      if (l[4] === 'chart') inner += '<svg class="tc__chart" viewBox="0 0 100 40" preserveAspectRatio="none"><path d="M0 34C12 30 18 22 30 24S48 12 60 14 80 4 100 6"/></svg>';
+      el.innerHTML = '<div class="tc__bar"><i></i><i></i><i></i></div><div class="tc__body">' + inner + '</div>';
+      layer.appendChild(el);
+      return el;
+    });
+    var last = null, n = 0, z = 1;
+    function spawn(x, y, dx, dy) {
+      var el = cards[n++ % cards.length];
+      gsap.killTweensOf(el);
+      el.style.zIndex = ++z;
+      var w = el.offsetWidth, h = el.offsetHeight, rot = gsap.utils.random(-9, 9);
+      gsap.set(el, { x: x - w / 2, y: y - h / 2, rotation: rot - dx * 0.04, scale: 0.55, autoAlpha: 0 });
+      gsap.timeline()
+        .to(el, { autoAlpha: 1, scale: 1, x: '+=' + dx * 0.45, y: '+=' + dy * 0.45, rotation: rot, duration: 0.7, ease: 'expo.out' })
+        .to(el, { autoAlpha: 0, scale: 0.82, y: '+=36', duration: 0.8, ease: 'power2.in' }, 0.75);
+    }
+    heroEl.addEventListener('pointermove', function (e) {
+      if (e.target.closest('#builder')) { last = null; return; }
+      var r = heroEl.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+      if (!last) { last = { x: x, y: y }; return; }
+      var dx = x - last.x, dy = y - last.y;
+      if (Math.hypot(dx, dy) < 120) return;
+      last = { x: x, y: y };
+      spawn(x, y, dx, dy);
+    });
+    heroEl.addEventListener('pointerleave', function () { last = null; });
+  })();
 
   if (!G) return;
   if (reduce) { root.classList.remove('anim'); return; }
