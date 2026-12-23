@@ -61,11 +61,13 @@
   }
 
   /* ---------- 3D planet: a small video carrying its own transparency ---------- */
+  var planetFile = null; /* loaded whole, because Safari will not stream from a host without partial downloads */
   function planet(box) {
     var cv = document.createElement('canvas'), gl = cv.getContext('webgl', { premultipliedAlpha: true, alpha: true });
     if (!gl) return null;
     cv.width = cv.height = 640; gl.viewport(0, 0, 640, 640);
-    var v = document.createElement('video'); v.muted = v.loop = v.playsInline = true; v.preload = 'auto'; v.src = 'assets/film/planet-alpha.mp4';
+    var v = document.createElement('video'); v.muted = v.loop = v.playsInline = true; v.preload = 'auto';
+    planetFile = planetFile || fetch('assets/film/planet-alpha.mp4').then(function (r) { if (!r.ok) throw new Error(r.status); return r.blob(); }).then(function (b) { return URL.createObjectURL(b); });
     function sh(t, s) { var o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); return o; }
     var pr = gl.createProgram();
     gl.attachShader(pr, sh(gl.VERTEX_SHADER, 'attribute vec2 p;varying vec2 u;void main(){u=vec2(p.x*.5+.5,.5-p.y*.5);gl_Position=vec4(p,0.,1.);}'));
@@ -76,7 +78,8 @@
     gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
     [[gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE], [gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR]].forEach(function (k) { gl.texParameteri(gl.TEXTURE_2D, k[0], k[1]); });
     box.appendChild(cv);
-    var on = false, rate = 1;
+    var on = false, rate = 1, begin = function () { if (v.src) v.play().then(function () { v.playbackRate = rate; }).catch(function () {}); };
+    planetFile.then(function (u) { v.src = u; if (on) begin(); }).catch(function () {});
     function draw() {
       if (!on) return;
       if (v.readyState >= 2 && !v.paused) {
@@ -87,7 +90,7 @@
     }
     new IntersectionObserver(function (es) {
       var now = es[es.length - 1].isIntersecting; if (now === on) return; on = now;
-      if (on) { v.play().then(function () { v.playbackRate = rate; }).catch(function () {}); draw(); } else v.pause();
+      if (on) { begin(); draw(); } else v.pause();
     }, { rootMargin: '80px' }).observe(box);
     return { rate: function (r) { rate = r; v.playbackRate = r; } };
   }
@@ -179,6 +182,7 @@
     var start = function (at) {
       if (started) { if (at != null) vid.currentTime = at; vid.play().catch(function () {}); return; }
       started = true; btn.hidden = true; vid.controls = true; vid.focus({ preventScroll: true });
+      vid.play().catch(function () {}); /* Safari only allows sound if playing is asked for during the tap itself */
       probe().then(function (parts) { return parts ? src : whole(); }).then(function (u) {
         vid.src = u; if (at) vid.addEventListener('loadedmetadata', function () { vid.currentTime = at; }, { once: true });
         $('.film__f>img', film).hidden = true;
